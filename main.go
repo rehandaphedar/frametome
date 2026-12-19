@@ -106,12 +106,12 @@ func generateSprites(job *Job) error {
 
 func generateTrack(job *Job) error {
 	tilesPerSprite := job.Columns * job.Rows
-	totalSprites := int(math.Ceil(job.Duration / job.Interval))
+	totalTiles := int(math.Ceil(job.Duration / job.Interval))
 
 	var content strings.Builder
 	content.WriteString("WEBVTT\n\n")
 
-	for i := range totalSprites {
+	for i := range totalTiles {
 		startTime := float64(i) * job.Interval
 		endTime := startTime + job.Interval
 
